@@ -16,47 +16,47 @@
  * ============================================================================ */
 
 :root {
-  /* Core Neutral Surface Ladder — Dark (Default) */
-  --ds-canvas: #0b0c0e;
-  --ds-canvas-deep: #07080a;
-  --ds-surface: #121417;
-  --ds-surface-raised: #181b20;
-  --ds-surface-hover: #21252c;
-  --ds-surface-active: #282d36;
+  /* Core Neutral Surface Ladder — OLED Theater Dark (Default) */
+  --ds-canvas: #08090b;
+  --ds-canvas-deep: #050608;
+  --ds-surface: #101216;
+  --ds-surface-raised: #171a20;
+  --ds-surface-hover: #1f232b;
+  --ds-surface-active: #272c36;
 
   /* Quiet Hairlines */
-  --ds-hairline: rgba(244, 242, 238, 0.08);
-  --ds-hairline-strong: rgba(244, 242, 238, 0.16);
-  --ds-hairline-focus: rgba(244, 242, 238, 0.72);
+  --ds-hairline: rgba(245, 242, 235, 0.08);
+  --ds-hairline-strong: rgba(245, 242, 235, 0.16);
+  --ds-hairline-focus: rgba(245, 242, 235, 0.78);
 
   /* Text Roles (3 roles only) */
-  --ds-ink: #f4f2ee;
-  --ds-ink-2: #b0b3ba;
+  --ds-ink: #f5f2eb;
+  --ds-ink-2: #b2b5bc;
   --ds-ink-3: #838893;
 
-  /* Primary Action (High-contrast ivory pill on dark) */
-  --ds-cta-bg: #f4f2ee;
+  /* Primary Action (High-contrast warm ivory pill on dark) */
+  --ds-cta-bg: #f5f2eb;
   --ds-cta-bg-hover: #ffffff;
-  --ds-cta-ink: #0b0c0e;
+  --ds-cta-ink: #08090b;
 
   /* Brand Accent (sparingly: mark, progress fill, active indicator) */
-  --ds-accent: #e85d3f;
-  --ds-accent-hover: #f06d50;
-  --ds-accent-soft: rgba(232, 93, 63, 0.14);
+  --ds-accent: #e8603c;
+  --ds-accent-hover: #f2724f;
+  --ds-accent-soft: rgba(232, 96, 60, 0.14);
 
   /* Semantic Only */
-  --ds-sync: #2ec282;
-  --ds-sync-soft: rgba(46, 194, 130, 0.14);
+  --ds-sync: #34c98e;
+  --ds-sync-soft: rgba(52, 201, 142, 0.14);
   --ds-amber: #e5a43b;
   --ds-amber-soft: rgba(229, 164, 59, 0.14);
   --ds-danger: #e05252;
   --ds-danger-soft: rgba(224, 82, 82, 0.14);
 
   /* Floating Elevation (neutral only — reserved for overlays & modals) */
-  --ds-shadow-overlay: 0 20px 56px rgba(0, 0, 0, 0.56);
-  --ds-shadow-card: 0 6px 20px rgba(0, 0, 0, 0.24);
-  --ds-scrim: rgba(7, 8, 10, 0.72);
-  --ds-header-bg: rgba(11, 12, 14, 0.84);
+  --ds-shadow-overlay: 0 24px 64px rgba(0, 0, 0, 0.62);
+  --ds-shadow-card: 0 8px 28px rgba(0, 0, 0, 0.32);
+  --ds-scrim: rgba(5, 6, 8, 0.74);
+  --ds-header-bg: rgba(8, 9, 11, 0.84);
 
   /* Radius Scale (nested radii stay concentric) */
   --ds-r-xs: 6px;
@@ -556,6 +556,7 @@ button,
   font-weight: 600;
   letter-spacing: -0.015em;
   flex-shrink: 0;
+  white-space: nowrap;
 }
 
 #auth-view .studio-brand img {
@@ -569,6 +570,7 @@ button,
   display: flex;
   align-items: center;
   gap: 4px;
+  flex-shrink: 0;
 }
 
 #auth-view .studio-nav a {
@@ -578,6 +580,7 @@ button,
   font-size: 13.5px;
   font-weight: 500;
   text-decoration: none;
+  white-space: nowrap;
   transition: color var(--ds-dur-fast) var(--ds-ease),
               background-color var(--ds-dur-fast) var(--ds-ease);
 }
@@ -875,10 +878,6 @@ html[dir="rtl"] #auth-view .studio-hero-copy h1 {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.36);
 }
 
-html[dir="rtl"] .cp-preview-play svg {
-  transform: scaleX(-1);
-}
-
 .cp-preview-bar-wrap {
   display: flex;
   flex-direction: column;
@@ -1023,6 +1022,7 @@ html[dir="rtl"] #auth-view .studio-section-heading h2 {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  text-align: start;
   gap: 12px;
   transition: border-color var(--ds-dur) var(--ds-ease),
               background-color var(--ds-dur) var(--ds-ease);
@@ -1043,6 +1043,7 @@ html[dir="rtl"] #auth-view .studio-section-heading h2 {
   background: var(--ds-surface-raised);
   border: 1px solid var(--ds-hairline);
   color: var(--ds-ink);
+  flex-shrink: 0;
 }
 
 #auth-view .studio-feature-icon svg {
@@ -1056,6 +1057,8 @@ html[dir="rtl"] #auth-view .studio-section-heading h2 {
 }
 
 #auth-view .studio-step-num {
+  width: 100%;
+  text-align: start;
   font-family: var(--ds-font-mono);
   font-variant-numeric: tabular-nums;
   font-size: 12.5px;
@@ -1065,7 +1068,9 @@ html[dir="rtl"] #auth-view .studio-section-heading h2 {
 
 #auth-view .studio-features h3,
 #auth-view .studio-step-card h3 {
+  width: 100%;
   margin: 0;
+  text-align: start;
   font-size: 16.5px;
   font-weight: 600;
   line-height: 1.3;
@@ -1074,10 +1079,96 @@ html[dir="rtl"] #auth-view .studio-section-heading h2 {
 
 #auth-view .studio-features p,
 #auth-view .studio-step-card p {
+  width: 100%;
   margin: 0;
+  text-align: start;
   font-size: 14.5px;
   line-height: 1.55;
   color: var(--ds-ink-2);
+}
+
+html[dir="rtl"] #auth-view .studio-features h3,
+html[dir="rtl"] #auth-view .studio-step-card h3,
+html[dir="rtl"] #auth-view .studio-step-num,
+html[dir="rtl"] #auth-view .studio-features p,
+html[dir="rtl"] #auth-view .studio-step-card p {
+  text-align: right;
+  align-self: stretch;
+}
+
+/* 3D Perspective Stage & Multi-Device Showcase */
+[data-tilt-stage] {
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+#auth-view .ds-devices-section {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+#auth-view .ds-devices-frame {
+  position: relative;
+  border-radius: var(--ds-r-xl);
+  overflow: hidden;
+  border: 1px solid var(--ds-hairline-strong);
+  background: var(--ds-canvas-deep);
+  box-shadow: var(--ds-shadow-overlay);
+}
+
+#auth-view .ds-devices-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  max-height: 620px;
+}
+
+#auth-view .ds-devices-meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--ds-hairline);
+  background: var(--ds-surface);
+}
+
+#auth-view .ds-device-spec {
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  border-inline-end: 1px solid var(--ds-hairline);
+}
+
+#auth-view .ds-device-spec:last-child {
+  border-inline-end: none;
+}
+
+#auth-view .ds-device-label {
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--ds-ink);
+}
+
+#auth-view .ds-device-val {
+  font-family: var(--ds-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  color: var(--ds-ink-3);
+}
+
+@media (max-width: 700px) {
+  #auth-view .ds-devices-meta {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #auth-view .ds-device-spec:nth-child(2n) {
+    border-inline-end: none;
+  }
+
+  #auth-view .ds-device-spec:nth-child(-n+2) {
+    border-bottom: 1px solid var(--ds-hairline);
+  }
 }
 
 /* Download Band */
@@ -1593,7 +1684,18 @@ textarea:focus {
 
   #auth-view .studio-features,
   #auth-view .studio-steps-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  #auth-view .studio-features article,
+  #auth-view .studio-step-card {
+    padding: 18px;
+  }
+
+  #auth-view .studio-nav a {
+    padding: 6px 8px;
+    font-size: 13px;
   }
 }
 
@@ -1748,18 +1850,30 @@ textarea:focus {
 /* 4K Displays & Android TV 10-Foot Leanback Mode */
 @media (min-width: 1920px) {
   :root {
-    --ds-shell-max: 1640px;
-    --ds-header-h: 72px;
+    --ds-shell-max: 1560px;
+    --ds-header-h: 76px;
     --ds-control-h: 48px;
-    --ds-safe-x: clamp(40px, 4vw, 72px);
+    --ds-safe-x: clamp(48px, 4vw, 80px);
   }
 
   html {
     font-size: 17px;
   }
 
+  #auth-view .studio-hero {
+    min-height: calc(100dvh - var(--ds-header-h));
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 56px;
+  }
+
   #auth-view .studio-hero-copy h1 {
-    font-size: 4.5rem;
+    font-size: 4.25rem;
+  }
+
+  .cp-live-preview {
+    max-width: 720px;
+    justify-self: end;
+    width: 100%;
   }
 
   .rooms-grid,
@@ -1779,12 +1893,23 @@ textarea:focus {
 
 html[data-tv-mode="true"] {
   --ds-control-h: 50px;
-  --ds-safe-x: 48px;
+  --ds-safe-x: 64px;
 }
 
-html[data-tv-mode="true"] body {
-  padding-inline: 12px;
-  padding-block: 8px;
+html[data-tv-mode="true"] .studio-header {
+  height: 88px;
+  padding-top: 16px;
+}
+
+html[data-tv-mode="true"] .studio-header-inner,
+html[data-tv-mode="true"] .topbar,
+html[data-tv-mode="true"] .room-topbar {
+  padding-inline: 64px;
+}
+
+html[data-tv-mode="true"] #auth-view .studio-hero {
+  min-height: calc(100dvh - 88px);
+  padding-block: 48px;
 }
 
 html[data-tv-mode="true"] button:focus-visible,

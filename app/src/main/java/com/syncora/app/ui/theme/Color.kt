@@ -2,35 +2,35 @@ package com.syncora.app.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Syncora Unified Design System Palette (DESIGN.md — Linear x Runway x Apple x Spotify)
-// Obsidian-graphite neutral ladder + warm ivory primary + restrained cinema vermilion accent.
+// Syncora Unified Design System Palette (DESIGN.md — Apple TV x Linear x Unslop)
+// OLED theater obsidian ladder + warm ivory primary + anamorphic amber-coral accent.
 // High-contrast comfort across Phone, Foldable, Tablet, and Android TV.
-val CarbonVoid = Color(0xFF07080A)
-val ObsidianBg = Color(0xFF0B0C0E)           // Unified canvas
-val GraphiteSurface = Color(0xFF121417)      // Level 1 matte card/panel surface
-val SlateSurfaceElevated = Color(0xFF181B20) // Level 2 elevated surface
-val SlateSurfaceHigh = Color(0xFF21252C)     // Hover/active surface
-val HairlineBorder = Color(0x29F4F2EE)       // 16% quiet strong hairline
-val HairlineBorderSubtle = Color(0x14F4F2EE) // 8% quiet hairline divider
+val CarbonVoid = Color(0xFF050608)
+val ObsidianBg = Color(0xFF08090B)           // Unified canvas
+val GraphiteSurface = Color(0xFF101216)      // Level 1 matte card/panel surface
+val SlateSurfaceElevated = Color(0xFF171A20) // Level 2 elevated surface
+val SlateSurfaceHigh = Color(0xFF1F232B)     // Hover/active surface
+val HairlineBorder = Color(0x29F5F2EB)       // 16% quiet strong hairline
+val HairlineBorderSubtle = Color(0x14F5F2EB) // 8% quiet hairline divider
 
 // Primary Action — Warm Ivory (dark) / Deep Graphite (light) (>14:1 contrast)
-val PrimaryIvory = Color(0xFFF4F2EE)
-val OnPrimaryIvory = Color(0xFF0B0C0E)
+val PrimaryIvory = Color(0xFFF5F2EB)
+val OnPrimaryIvory = Color(0xFF08090B)
 val PrimaryIvoryContainer = Color(0xFF242830)
 
-// Brand Accent — Restrained Cinema Vermilion (legacy names preserved for callers)
-val OpticalCyan = Color(0xFFE85D3F)
-val OpticalCyanDim = Color(0xFFF06D50)
+// Brand Accent — Anamorphic Amber-Coral (legacy names preserved for callers)
+val OpticalCyan = Color(0xFFE8603C)
+val OpticalCyanDim = Color(0xFFF2724F)
 val OpticalCyanContainer = Color(0xFF2E1A16)
 val OnOpticalCyan = Color(0xFF140906)
 
 // Unified Brand Tokens (kept aliases for existing callers)
-val SyncoraAqua = Color(0xFFE85D3F)
-val SyncoraLavender = Color(0xFFF4F2EE)
+val SyncoraAqua = Color(0xFFE8603C)
+val SyncoraLavender = Color(0xFFF5F2EB)
 val SyncoraOrchid = Color(0xFFE5A43B)
 
-// Secondary Live Emerald (strictly synced / speaking / live)
-val LockEmerald = Color(0xFF2EC282)
+// Secondary Signal Mint (strictly synced / speaking / live)
+val LockEmerald = Color(0xFF34C98E)
 val LockEmeraldContainer = Color(0xFF11261E)
 val OnLockEmerald = Color(0xFF081A12)
 

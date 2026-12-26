@@ -110,6 +110,7 @@
     // Section card reveals with ScrollTrigger (or direct fade if plugin missing)
     const sectionGroups = [
       { parent: "#features", items: "#features .studio-features article" },
+      { parent: "#devices", items: "#devices .studio-section-heading, #devices .ds-device-spec" },
       { parent: "#experience", items: "#experience .studio-step-card" },
       { parent: "#download", items: "#download .studio-section-heading, #download .studio-actions" },
     ];
@@ -122,19 +123,39 @@
       if (window.ScrollTrigger) {
         gsap.from(nodes, {
           opacity: 0,
-          y: 18,
-          duration: 0.52,
-          stagger: 0.07,
+          y: 12,
+          duration: 0.34,
+          stagger: 0.04,
           ease: "power3.out",
           clearProps: "transform,opacity",
           scrollTrigger: {
             trigger: container,
-            start: "top 84%",
+            start: "top 92%",
             once: true,
           },
         });
       }
     });
+
+    // Subtle 3D reveal on the multi-device studio stage
+    const devicesFrame = document.querySelector("#devices .ds-devices-frame");
+    if (devicesFrame && window.ScrollTrigger) {
+      gsap.from(devicesFrame, {
+        opacity: 0,
+        y: 20,
+        scale: 0.975,
+        rotateX: 5,
+        transformPerspective: 1200,
+        duration: 0.52,
+        ease: "power3.out",
+        clearProps: "transform,opacity",
+        scrollTrigger: {
+          trigger: devicesFrame,
+          start: "top 90%",
+          once: true,
+        },
+      });
+    }
 
     // Subtle entrance when dynamic cards are rendered inside lobby panes
     const observeLists = ["rooms-grid", "featured-room-slot", "lobby-library-grid", "friends-list", "history-list"];
@@ -207,7 +228,45 @@
     );
   }
 
-  // 3. Subtle live preview clock inside the Hero screening frame
+  // 3. Subtle 3D perspective tilt on fine-pointer desktops (calm, GPU-only)
+  function setup3dTilt() {
+    if (prefersReduced || !window.gsap) return;
+    if (!window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+    if (document.documentElement.dataset.tvMode === "true") return;
+
+    const gsap = window.gsap;
+    const maxDeg = 4.2;
+    document.querySelectorAll("[data-tilt-stage]").forEach((stage) => {
+      const rx = gsap.quickTo(stage, "rotateX", { duration: 0.45, ease: "power3.out" });
+      const ry = gsap.quickTo(stage, "rotateY", { duration: 0.45, ease: "power3.out" });
+
+      gsap.set(stage, { transformPerspective: 1100, transformOrigin: "center center" });
+
+      stage.addEventListener(
+        "pointermove",
+        (ev) => {
+          const rect = stage.getBoundingClientRect();
+          if (!rect.width || !rect.height) return;
+          const px = (ev.clientX - rect.left) / rect.width - 0.5;
+          const py = (ev.clientY - rect.top) / rect.height - 0.5;
+          ry(px * maxDeg * 2);
+          rx(-py * maxDeg * 2);
+        },
+        { passive: true }
+      );
+
+      stage.addEventListener(
+        "pointerleave",
+        () => {
+          rx(0);
+          ry(0);
+        },
+        { passive: true }
+      );
+    });
+  }
+
+  // 4. Subtle live preview clock inside the Hero screening frame
   function setupHeroPreviewClock() {
     const timeEl = document.getElementById("cp-preview-time");
     const barEl = document.getElementById("cp-preview-fill");
@@ -240,6 +299,7 @@
   const start = () => {
     runBootMark();
     setupGsapChoreography();
+    setup3dTilt();
     setupHeroPreviewClock();
   };
 
